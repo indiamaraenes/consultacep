@@ -1,35 +1,42 @@
-# Consulta CEP - Documentação do Projeto
+# Consulta CEP
 
-## Descrição do Projeto
-O projeto "Consulta CEP" consiste em uma aplicação web simples que permite aos usuários consultar informações de endereço com base em um CEP fornecido. A interface é composta por um formulário que solicita o CEP, e os campos de logradouro, bairro, localidade e UF são preenchidos automaticamente após a consulta à API ViaCEP.
+Aplicação web simples para consultar um CEP e preencher automaticamente os campos de endereço do formulário, usando a API pública ViaCEP. Ao digitar o CEP e sair do campo, a aplicação busca os dados do endereço e preenche logradouro, bairro, localidade e UF.
 
-## Estrutura do Projeto
-O projeto está estruturado em um arquivo HTML que contém a estrutura da página, um arquivo CSS para estilização e um arquivo JavaScript para manipulação da lógica de consulta à API e preenchimento dos campos.
+## Como usar
 
-### HTML (`index.html`)
-- `<!DOCTYPE html>`: Declaração do tipo de documento HTML.
-- `head`: Contém metadados, como o conjunto de caracteres, título da página e links para estilos.
-- `body`: Contém o formulário de consulta CEP.
-
-### CSS (`style.css`)
-- Estilização básica para a página, incluindo um contêiner centralizado, formatação do formulário e estilo para o título.
-
-### JavaScript (`script.js`)
-- Seleção do elemento de input do CEP (`#cep`).
-- Definição da função `showData` para preenchimento automático dos campos do formulário com os dados obtidos da API.
-- Adição de um evento de escuta para o evento `blur` no input do CEP, desencadeando a consulta à API ViaCEP e o preenchimento dos campos.
-
-## Tecnologias Utilizadas
-- HTML5
-- CSS3
-- JavaScript (ES6+)
-- Bootstrap 4.0.0 (CDN)
-- API ViaCEP para consulta de informações de endereço.
-
-## Instruções de Uso
 1. Abra o arquivo `index.html` em um navegador web.
-2. Insira o CEP desejado no campo correspondente.
-3. Aguarde a consulta à API ViaCEP e observe o preenchimento automático dos campos de logradouro, bairro, localidade e UF.
+2. Digite o CEP no campo correspondente.
+3. Saia do campo (o evento `blur` dispara a consulta) e aguarde a resposta da API ViaCEP.
+4. Observe o preenchimento automático dos campos de logradouro, bairro, localidade e UF.
 
-## Considerações Finais
-Certifique-se de ter uma conexão com a internet ao utilizar a aplicação, pois a consulta à API ViaCEP depende dela.
+É preciso ter conexão com a internet, pois a consulta é feita à API ViaCEP e o Bootstrap é carregado por CDN.
+
+## Como funciona
+
+- O arquivo `js/script.js` seleciona o campo de CEP (`#cep`) e escuta o evento `blur` desse campo.
+- Ao sair do campo, o script remove o hífen do CEP e faz uma requisição `fetch` para `https://viacep.com.br/ws/<cep>/json/`.
+- A função `showData` percorre os dados retornados pela API e preenche cada campo do formulário cujo `id` corresponde a uma chave da resposta (por exemplo, `logradouro`, `bairro`, `localidade` e `uf`).
+- Se a requisição falhar, o erro é registrado no console do navegador.
+
+## Tecnologias utilizadas
+
+- **HTML5** (`index.html`): estrutura da página e formulário de consulta CEP.
+- **CSS3** (`css/style.css`): estilização da página, com contêiner centralizado, formatação do formulário e estilo do título.
+- **JavaScript (ES6+)** (`js/script.js`): consulta à API ViaCEP com `fetch` e preenchimento automático dos campos.
+- **Bootstrap 4.0.0 (CDN)**: estilos e componentes da interface.
+- **API ViaCEP** (`https://viacep.com.br`): consulta das informações de endereço por CEP.
+
+## Estrutura do projeto
+
+```plaintext
+├── index.html      # Página com o formulário de consulta CEP
+├── css/
+│   └── style.css   # Estilos da página
+├── js/
+│   └── script.js   # Consulta à API ViaCEP e preenchimento dos campos
+└── README.md       # Documentação do projeto
+```
+
+## Como executar
+
+Não há instalação nem build: basta abrir o arquivo `index.html` no navegador, com conexão à internet.
